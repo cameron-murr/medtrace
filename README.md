@@ -1,3 +1,5 @@
+![CI](https://github.com/cameron-murr/medtrace/actions/workflows/ci.yml/badge.svg)
+
 # medtrace
 
 **Medical Device Requirements Traceability Tool**
