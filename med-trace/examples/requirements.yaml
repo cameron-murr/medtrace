@@ -1,0 +1,46 @@
+# requirements.yaml — equivalent to requirements.csv but in YAML format.
+# YAML is preferred for version-controlled repositories where diff readability matters.
+
+requirements:
+  - id: SRS-001
+    type: functional
+    title: Needle Tip Localization Accuracy
+    description: >
+      The system shall localize the needle tip position to within 2 mm RMS
+      error under clinical imaging conditions.
+    source: User Need UN-001
+    test_case_ids: TC-001, TC-002
+    risk_control_ids: RC-001
+    notes: Primary accuracy requirement per predicate comparison
+
+  - id: SRS-002
+    type: functional
+    title: Real-Time Guidance Overlay
+    description: >
+      The system shall display a real-time guidance overlay on the imaging
+      feed with latency ≤ 200 ms.
+    source: User Need UN-002
+    parent_id: SRS-001
+    test_case_ids: TC-003
+
+  - id: SRS-004
+    type: safety
+    title: Electrical Safety — Leakage Current
+    description: >
+      Applied parts in contact with the patient shall not exceed 10 µA
+      leakage current under normal and single-fault conditions per IEC 60601-1 §8.7.3.
+    source: "IEC 60601-1 §8.7.3"
+    test_case_ids: TC-005
+    risk_control_ids: RC-002
+    notes: Class IIb safety requirement
+
+  - id: SRS-005
+    type: usability
+    title: Alert Visibility Under OR Lighting
+    description: >
+      Critical alerts shall be perceptible by the clinician in ambient OR
+      lighting conditions (≥500 lux) without auditory confirmation.
+    source: "IEC 62366-1 §5.4 / User Need UN-007"
+    test_case_ids: TC-006, TC-007
+    risk_control_ids: RC-003
+    notes: Identified as critical task in formative study FS-02

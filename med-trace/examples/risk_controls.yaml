@@ -1,0 +1,64 @@
+# risk_controls.yaml — ISO 14971 risk controls for the
+# Needle Navigation System example device.
+#
+# control_type values:
+#   inherent_safety     — risk eliminated or reduced by design
+#   protective_measure  — guards, alarms, interlocks
+#   info_for_safety     — labeling, IFU warnings
+
+risk_controls:
+  - id: RC-001
+    hazard: Inaccurate needle tip localization leading to unintended tissue injury
+    control_measure: >
+      Algorithm output bounded to maximum 5 mm deviation; out-of-bounds
+      condition triggers clinician alert and locks guidance output.
+    control_type: inherent_safety
+    residual_risk: >
+      Residual probability: remote. Residual severity: serious.
+      Risk acceptable per ISO 14971 benefit-risk analysis.
+    verification_ref: TC-001
+    notes: Maps to uFMEA hazard H-001
+
+  - id: RC-002
+    hazard: Patient electrical burn from leakage current through applied part
+    control_measure: >
+      Applied part isolated via medical-grade isolation transformer;
+      leakage current tested to IEC 60601-1 §8.7.
+    control_type: protective_measure
+    residual_risk: Residual probability: improbable. Risk acceptable.
+    verification_ref: TC-005
+    notes: Verified by third-party electrical safety lab
+
+  - id: RC-003
+    hazard: Clinician misses critical alert due to poor display visibility
+    control_measure: >
+      Alert displayed with minimum contrast ratio 7:1 per WCAG AAA;
+      supplemented by auditory alert ≥ 65 dB SPL.
+    control_type: protective_measure
+    residual_risk: >
+      Residual probability: remote. Residual severity: serious.
+      Risk acceptable.
+    verification_ref: TC-006
+    notes: Identified in formative study FS-02; addressed prior to summative
+
+  - id: RC-004
+    hazard: Uncontrolled needle advancement during tracking signal loss
+    control_measure: >
+      Watchdog timer halts motorized drive within 500 ms of tracking signal
+      loss; requires deliberate clinician re-enable.
+    control_type: inherent_safety
+    residual_risk: Residual probability: improbable. Risk acceptable.
+    verification_ref: TC-009
+    notes: Safety-critical; verified by independent V&V team
+
+  - id: RC-005
+    hazard: Data integrity loss — guidance session records unavailable for post-market surveillance
+    control_measure: >
+      Audit log stored in redundant on-device flash with SHA-256 integrity
+      chain; session records exported to hospital EMR on session close.
+    control_type: protective_measure
+    residual_risk: Residual probability: improbable. Risk acceptable.
+    verification_ref: TC-013
+    notes: >
+      Unlinked — no requirement references this control yet;
+      candidate for SRS-011

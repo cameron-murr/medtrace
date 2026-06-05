@@ -1,0 +1,140 @@
+# test_cases.yaml — verification and validation test cases for the
+# Needle Navigation System example device.
+#
+# Equivalent to test_cases.csv but in YAML format, preferred for
+# version-controlled repositories where diff readability matters.
+#
+# result values: pass | fail | blocked | not_run
+
+test_cases:
+  - id: TC-001
+    title: Bench Accuracy — Phantom Study
+    description: >
+      Measure needle tip localization error across 30 insertion trials
+      in a validated tissue phantom. Pass criterion: RMS error ≤ 2 mm.
+    result: pass
+    protocol_ref: TP-001 §4.2
+    notes: 30/30 trials within spec. Mean error 1.1 mm RMS.
+
+  - id: TC-002
+    title: Accuracy Under Imaging Artifacts
+    description: >
+      Assess needle tip localization accuracy in the presence of simulated
+      metallic artifact. Pass criterion: RMS error ≤ 2 mm.
+    result: pass
+    protocol_ref: TP-001 §4.5
+    notes: Metal artifact from titanium clip; no degradation observed.
+
+  - id: TC-003
+    title: Real-Time Overlay Latency
+    description: >
+      Measure end-to-end latency from image capture to overlay display
+      across 100 frames. Pass criterion: P95 latency ≤ 200 ms.
+    result: pass
+    protocol_ref: TP-002 §3.1
+    notes: P95 = 142 ms. P99 = 188 ms.
+
+  - id: TC-004
+    title: System Initialization Timing
+    description: >
+      Time from power-on to system-ready across 10 cold-start cycles.
+      Pass criterion: all ≤ 60 s.
+    result: pass
+    protocol_ref: TP-003 §2.1
+    notes: Mean 38 s; max 51 s.
+
+  - id: TC-005
+    title: Electrical Safety — Leakage Current
+    description: >
+      Measure patient leakage current under normal and single-fault
+      conditions per IEC 60601-1 test method. Pass criterion: ≤ 10 µA.
+    result: pass
+    protocol_ref: TP-004 §5.2
+    notes: >
+      Tested by third-party lab (cert #EL-2024-0892).
+      Max measured: 4.7 µA.
+
+  - id: TC-006
+    title: Alert Visibility — Ambient Lighting
+    description: >
+      Evaluate alert perceptibility in simulated OR environment at 500 lux.
+      5 clinician evaluators. Pass criterion: 100% detection.
+    result: pass
+    protocol_ref: TP-005 §3.3
+    notes: 5/5 evaluators detected all critical alerts.
+
+  - id: TC-007
+    title: Alert Visibility — High Ambient Lighting
+    description: >
+      Evaluate alert perceptibility at 1200 lux.
+      Pass criterion: 100% detection.
+    result: fail
+    protocol_ref: TP-005 §3.4
+    notes: >
+      2/5 evaluators missed low-severity alerts at extreme lux.
+      Investigation open (NCR-0034).
+
+  - id: TC-008
+    title: DICOM Import — CT Modality
+    description: >
+      Verify successful import and rendering of DICOM 3.0 CT series from
+      3 scanner manufacturers. Pass criterion: all series render without error.
+    result: pass
+    protocol_ref: TP-006 §2.1
+    notes: Siemens SOMATOM, GE Revolution, Philips IQon — all pass.
+
+  - id: TC-009
+    title: Tracking Loss Interlock — Signal Dropout
+    description: >
+      Simulate tracking signal loss >500 ms during automated needle
+      advancement. Verify advancement halts within 500 ms.
+    result: pass
+    protocol_ref: TP-007 §4.1
+    notes: Interlock engaged in 320 ms across 10 trials.
+
+  - id: TC-010
+    title: Tracking Loss Interlock — False Positive Rate
+    description: >
+      Confirm interlock does not trigger on momentary signal noise <200 ms.
+      20 trials.
+    result: pass
+    protocol_ref: TP-007 §4.3
+    notes: No false positives observed.
+
+  - id: TC-011
+    title: Battery Duration Test
+    description: >
+      Run system under representative clinical load until battery exhaustion.
+      Pass criterion: ≥ 4 hours.
+    result: not_run
+    protocol_ref: TP-008 §3.1
+    notes: Pending — battery test requires environmental chamber reservation.
+
+  - id: TC-012
+    title: Touchscreen Target Size Audit
+    description: >
+      Measure all interactive UI control touch targets against 9 mm × 9 mm
+      minimum. Static inspection.
+    result: pass
+    protocol_ref: TP-009 §2.1
+    notes: All 27 controls compliant. Audit log in DHF-UI-004.
+
+  - id: TC-013
+    title: Audit Log Integrity
+    description: >
+      Verify audit log records all guidance sessions with correct timestamps
+      and user IDs; verify tamper-evidence via hash validation.
+    result: pass
+    protocol_ref: TP-010 §3.2
+    notes: SHA-256 chain integrity validated across 50 synthetic sessions.
+
+  - id: TC-014
+    title: Wireless Coexistence Screening
+    description: >
+      Preliminary screening of Wi-Fi/Bluetooth coexistence in OR RF
+      environment.
+    result: not_run
+    protocol_ref: TP-011 §2.0
+    notes: >
+      Orphaned — pending assignment to requirement once SRS-012
+      test case is defined.

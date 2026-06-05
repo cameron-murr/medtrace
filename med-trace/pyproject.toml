@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medtrace"
+version = "0.1.0"
+description = "Medical device requirements traceability tool — 21 CFR 820.30 / ISO 13485 / ISO 14971"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["medical-device", "traceability", "requirements", "FDA", "ISO-13485", "design-controls"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "reportlab>=4.0",
+    "jinja2>=3.1",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+]
+
+[project.scripts]
+medtrace = "medtrace.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/medtrace"
+Issues = "https://github.com/yourusername/medtrace/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["medtrace*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["medtrace"]
+omit = ["tests/*"]
