@@ -41,7 +41,7 @@ Traditional approaches (manual Excel matrices) break down quickly: links go stal
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/medtrace.git
+git clone https://github.com/cameron-murr/medtrace.git
 cd medtrace
 pip install -e ".[dev]"
 ```

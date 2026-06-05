@@ -32,7 +32,7 @@ def minimal_inputs(tmp_path) -> dict[str, str]:
     tc_path  = tmp_path / "tcs.csv"
     rc_path  = tmp_path / "rcs.csv"
 
-    with open(req_path, "w", newline="") as f:
+    with open(req_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
         w.writeheader()
         w.writerow({"id": "SRS-001", "type": "safety", "title": "Accuracy",
@@ -44,14 +44,14 @@ def minimal_inputs(tmp_path) -> dict[str, str]:
                     "parent_id": "", "test_case_ids": "",
                     "risk_control_ids": "", "notes": ""})
 
-    with open(tc_path, "w", newline="") as f:
+    with open(tc_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id","title","description","result","protocol_ref","notes"])
         w.writeheader()
         w.writerow({"id": "TC-001", "title": "Phantom accuracy",
                     "description": "", "result": "pass",
                     "protocol_ref": "TP-001", "notes": ""})
 
-    with open(rc_path, "w", newline="") as f:
+    with open(rc_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id","hazard","control_measure","control_type","residual_risk","verification_ref","notes"])
         w.writeheader()
         w.writerow({"id": "RC-001", "hazard": "Inaccurate localization",
@@ -204,14 +204,14 @@ class TestCLIValidate:
         req_path = tmp_path / "reqs.csv"
         tc_path  = tmp_path / "tcs.csv"
 
-        with open(req_path, "w", newline="") as f:
+        with open(req_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
             w.writeheader()
             w.writerow({"id": "SRS-001", "type": "functional", "title": "T",
                         "description": "D", "source": "", "parent_id": "",
                         "test_case_ids": "TC-001", "risk_control_ids": "", "notes": ""})
 
-        with open(tc_path, "w", newline="") as f:
+        with open(tc_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","title","description","result","protocol_ref","notes"])
             w.writeheader()
             w.writerow({"id": "TC-001", "title": "Passing test", "description": "",
@@ -237,14 +237,14 @@ class TestCLIValidate:
         req_path = tmp_path / "reqs.csv"
         tc_path  = tmp_path / "tcs.csv"
 
-        with open(req_path, "w", newline="") as f:
+        with open(req_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
             w.writeheader()
             w.writerow({"id": "SRS-001", "type": "safety", "title": "T",
                         "description": "D", "source": "", "parent_id": "",
                         "test_case_ids": "TC-001", "risk_control_ids": "", "notes": ""})
 
-        with open(tc_path, "w", newline="") as f:
+        with open(tc_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","title","description","result","protocol_ref","notes"])
             w.writeheader()
             w.writerow({"id": "TC-001", "title": "Failing test", "description": "",
@@ -261,14 +261,14 @@ class TestCLIValidate:
         req_path = tmp_path / "reqs.csv"
         tc_path  = tmp_path / "tcs.csv"
 
-        with open(req_path, "w", newline="") as f:
+        with open(req_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
             w.writeheader()
             w.writerow({"id": "SRS-001", "type": "functional", "title": "T",
                         "description": "D", "source": "", "parent_id": "",
                         "test_case_ids": "TC-MISSING", "risk_control_ids": "", "notes": ""})
 
-        with open(tc_path, "w", newline="") as f:
+        with open(tc_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","title","description","result","protocol_ref","notes"])
             w.writeheader()
             w.writerow({"id": "TC-001", "title": "Unrelated test", "description": "",
@@ -326,8 +326,8 @@ class TestCLIFilterType:
             "--filter-type",  "safety",
         ])
 
-        all_content    = (out_all    / "rtm.html").read_text()
-        safety_content = (out_safety / "rtm.html").read_text()
+        all_content    = (out_all    / "rtm.html").read_text(encoding="utf-8")
+        safety_content = (out_safety / "rtm.html").read_text(encoding="utf-8")
 
         # SRS-004 and SRS-008 are safety; SRS-001 (functional) should not appear
         assert 'class="req-id">SRS-004' in safety_content
@@ -346,7 +346,7 @@ class TestCLIFilterType:
             "--format",       "html",
             "--filter-type",  "usability",
         ])
-        content = (out / "rtm.html").read_text()
+        content = (out / "rtm.html").read_text(encoding="utf-8")
         assert 'class="req-id">SRS-005' in content   # usability requirement row
         assert 'class="req-id">SRS-001' not in content  # functional — not a row
 
@@ -382,7 +382,7 @@ class TestCLIWarnings:
         req_path = tmp_path / "reqs.csv"
         tc_path  = tmp_path / "tcs.csv"
 
-        with open(req_path, "w", newline="") as f:
+        with open(req_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
             w.writeheader()
             w.writerow({"id": "SRS-001", "type": "functional", "title": "T",
@@ -390,7 +390,7 @@ class TestCLIWarnings:
                         "test_case_ids": "TC-DOESNOTEXIST",
                         "risk_control_ids": "", "notes": ""})
 
-        with open(tc_path, "w", newline="") as f:
+        with open(tc_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id","title","description","result","protocol_ref","notes"])
             w.writeheader()
             w.writerow({"id": "TC-001", "title": "Something", "description": "",

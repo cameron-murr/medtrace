@@ -74,24 +74,24 @@ class TestJSONRenderer:
 
     def test_valid_json(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         assert isinstance(doc, dict)
 
     def test_top_level_keys(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         for key in ("project_name", "generated_at", "stats", "requirements",
                     "unlinked_test_cases", "unlinked_risk_controls"):
             assert key in doc, f"Missing key: {key}"
 
     def test_project_name(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         assert doc["project_name"] == "Simple Test"
 
     def test_stats_accuracy(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         s = doc["stats"]
         assert s["total"]    == 3
         assert s["covered"]  == 2
@@ -100,7 +100,7 @@ class TestJSONRenderer:
 
     def test_requirement_fields(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         req = doc["requirements"][0]
         for key in ("id", "title", "description", "type", "source",
                     "trace_status", "test_cases", "risk_controls",
@@ -109,7 +109,7 @@ class TestJSONRenderer:
 
     def test_linked_test_case_in_requirement(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         srs001 = next(r for r in doc["requirements"] if r["id"] == "SRS-001")
         assert len(srs001["test_cases"]) == 1
         assert srs001["test_cases"][0]["id"] == "TC-001"
@@ -117,14 +117,14 @@ class TestJSONRenderer:
 
     def test_uncovered_requirement_status(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         srs003 = next(r for r in doc["requirements"] if r["id"] == "SRS-003")
         assert srs003["trace_status"] == "uncovered"
         assert srs003["test_cases"] == []
 
     def test_regulatory_basis_present(self, simple_matrix, tmp_path):
         out = render_json(simple_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         assert "regulatory_basis" in doc
         assert any("820.30" in b for b in doc["regulatory_basis"])
 
@@ -134,7 +134,7 @@ class TestJSONRenderer:
 
     def test_example_data_round_trip(self, example_matrix, tmp_path):
         out = render_json(example_matrix, tmp_path / "rtm.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         req_ids = [r["id"] for r in doc["requirements"]]
         assert "SRS-001" in req_ids
         assert "SRS-012" in req_ids
@@ -310,7 +310,7 @@ class TestDiffRenderer:
         before, after = self._make_modified_matrix(example_dir, tmp_path)
         diff = diff_matrices(before, after)
         out = render_diff_json(diff, tmp_path / "diff.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         for key in ("summary", "changes", "has_regressions",
                     "before_coverage_pct", "after_coverage_pct"):
             assert key in doc
@@ -319,7 +319,7 @@ class TestDiffRenderer:
         before, after = self._make_modified_matrix(example_dir, tmp_path)
         diff = diff_matrices(before, after)
         out = render_diff_json(diff, tmp_path / "diff.json")
-        doc = json.loads(out.read_text())
+        doc = json.loads(out.read_text(encoding="utf-8"))
         assert doc["summary"]["added"]   >= 1
         assert doc["summary"]["removed"] >= 1
 
@@ -333,7 +333,7 @@ class TestDiffRenderer:
         before, after = self._make_modified_matrix(example_dir, tmp_path)
         diff = diff_matrices(before, after)
         out = render_diff_html(diff, tmp_path / "diff.html")
-        content = out.read_text()
+        content = out.read_text(encoding="utf-8")
         assert "SRS-012" in content   # removed
         assert "SRS-013" in content   # added
         assert "SRS-002" in content   # regression
@@ -342,14 +342,14 @@ class TestDiffRenderer:
         before, after = self._make_modified_matrix(example_dir, tmp_path)
         diff = diff_matrices(before, after)
         out = render_diff_html(diff, tmp_path / "diff.html")
-        content = out.read_text()
+        content = out.read_text(encoding="utf-8")
         assert "regression" in content.lower()
 
     def test_no_change_diff_html(self, example_matrix, tmp_path):
         """Identical matrices should produce a clean diff report."""
         diff = diff_matrices(example_matrix, example_matrix)
         out = render_diff_html(diff, tmp_path / "diff.html")
-        content = out.read_text()
+        content = out.read_text(encoding="utf-8")
         assert "No requirement changes detected" in content
 
 
@@ -365,7 +365,7 @@ class TestCLINewFormats:
         ])
         assert exit_code == 0
         assert (tmp_path / "rtm.json").exists()
-        doc = json.loads((tmp_path / "rtm.json").read_text())
+        doc = json.loads((tmp_path / "rtm.json").read_text(encoding="utf-8"))
         assert doc["stats"]["total"] == 12
 
     def test_xlsx_format(self, example_dir, tmp_path):
@@ -399,7 +399,7 @@ class TestCLINewFormats:
         v2_reqs = [r for r in reqs if r.id != "SRS-012"]
         v2_path = tmp_path / "reqs_v2.csv"
         import csv as _csv
-        with open(v2_path, "w", newline="") as f:
+        with open(v2_path, "w", newline="", encoding="utf-8") as f:
             w = _csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
             w.writeheader()
             for r in v2_reqs:
@@ -422,7 +422,7 @@ class TestCLINewFormats:
         assert exit_code == 0
         assert (tmp_path / "rtm_diff.html").exists()
         assert (tmp_path / "rtm_diff.json").exists()
-        diff_doc = json.loads((tmp_path / "rtm_diff.json").read_text())
+        diff_doc = json.loads((tmp_path / "rtm_diff.json").read_text(encoding="utf-8"))
         assert diff_doc["summary"]["removed"] == 1
 
     def test_diff_against_detects_regression(self, example_dir, tmp_path):
@@ -432,7 +432,7 @@ class TestCLINewFormats:
         v2_reqs = []
         import csv as _csv
         v2_path = tmp_path / "reqs_regressed.csv"
-        with open(v2_path, "w", newline="") as f:
+        with open(v2_path, "w", newline="", encoding="utf-8") as f:
             w = _csv.DictWriter(f, fieldnames=["id","type","title","description","source","parent_id","test_case_ids","risk_control_ids","notes"])
             w.writeheader()
             for r in reqs:
@@ -452,5 +452,5 @@ class TestCLINewFormats:
             "--format",       "json",
             "--diff-against", str(example_dir / "requirements.csv"),
         ])
-        diff_doc = json.loads((tmp_path / "rtm_diff.json").read_text())
+        diff_doc = json.loads((tmp_path / "rtm_diff.json").read_text(encoding="utf-8"))
         assert diff_doc["has_regressions"] is True
