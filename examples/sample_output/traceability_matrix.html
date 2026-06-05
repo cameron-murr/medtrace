@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Needle Navigation System v1.2 — Requirements Traceability Matrix</title>
+<style>
+  :root {
+    --green:  #1a7f4b;
+    --red:    #c0392b;
+    --orange: #d68910;
+    --blue:   #1a5276;
+    --grey:   #566573;
+    --light:  #f4f6f7;
+    --border: #d5d8dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, Arial, sans-serif; font-size: 13px;
+         color: #222; background: #fff; padding: 24px; }
+  h1 { font-size: 20px; color: var(--blue); margin-bottom: 4px; }
+  .meta { color: var(--grey); font-size: 11px; margin-bottom: 20px; }
+
+  /* ── summary cards ── */
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .card { background: var(--light); border: 1px solid var(--border);
+          border-radius: 6px; padding: 12px 18px; min-width: 120px; }
+  .card .num { font-size: 28px; font-weight: 700; line-height: 1; }
+  .card .label { font-size: 11px; color: var(--grey); margin-top: 4px; text-transform: uppercase; letter-spacing: .4px; }
+  .card.green .num { color: var(--green); }
+  .card.red   .num { color: var(--red);   }
+  .card.orange .num { color: var(--orange); }
+  .card.blue  .num { color: var(--blue);  }
+
+  /* ── coverage bar ── */
+  .bar-wrap { margin-bottom: 28px; }
+  .bar-label { font-size: 12px; color: var(--grey); margin-bottom: 4px; }
+  .bar { height: 10px; background: var(--border); border-radius: 5px; width: 400px; max-width: 100%; }
+  .bar-fill { height: 100%; border-radius: 5px; background: var(--green);
+              transition: width .3s; }
+
+  /* ── main table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 36px; }
+  th { background: var(--blue); color: #fff; padding: 8px 10px;
+       text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--light); }
+  tr:hover td { background: #eaf0fb; }
+
+  .req-id   { font-weight: 600; color: var(--blue); white-space: nowrap; }
+  .req-type { font-size: 10px; border-radius: 3px; padding: 1px 5px;
+              background: #d6eaf8; color: var(--blue); white-space: nowrap; }
+  .req-type.safety     { background: #fadbd8; color: var(--red); }
+  .req-type.usability  { background: #d5f5e3; color: var(--green); }
+  .req-type.regulatory { background: #fef9e7; color: #7d6608; }
+
+  .badge { display: inline-block; font-size: 10px; border-radius: 3px;
+           padding: 1px 6px; margin: 1px 2px; white-space: nowrap; }
+  .tc-pass     { background: #d5f5e3; color: var(--green); }
+  .tc-fail     { background: #fadbd8; color: var(--red); }
+  .tc-blocked  { background: #fef9e7; color: var(--orange); }
+  .tc-not_run  { background: #eaecee; color: var(--grey); }
+  .rc-badge    { background: #f9ebea; color: #78281f; }
+  .dangling    { background: #fdebd0; color: #784212; }
+
+  .status-covered   { color: var(--green); font-weight: 600; }
+  .status-uncovered { color: var(--red);   font-weight: 600; }
+  .status-partial   { color: var(--orange);font-weight: 600; }
+
+  /* ── unlinked sections ── */
+  .section-title { font-size: 14px; font-weight: 700; color: var(--blue);
+                   margin: 24px 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+  .warn-box { background: #fef9e7; border: 1px solid #f9e79f;
+              border-radius: 4px; padding: 10px 14px; margin-bottom: 12px;
+              font-size: 12px; color: #7d6608; }
+
+  /* ── footer ── */
+  footer { margin-top: 40px; font-size: 11px; color: var(--grey);
+           border-top: 1px solid var(--border); padding-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Needle Navigation System v1.2</h1>
+<h2 style="font-size:14px;color:#566573;font-weight:400;margin-bottom:2px;">Requirements Traceability Matrix</h2>
+<p class="meta">Generated 2026-06-02 03:16 &nbsp;·&nbsp; medtrace &nbsp;·&nbsp;
+Regulatory basis: 21 CFR 820.30(j) · ISO 13485:2016 §7.3 · ISO 14971:2019</p>
+
+<!-- summary cards -->
+<div class="summary">
+  <div class="card blue">
+    <div class="num">12</div>
+    <div class="label">Requirements</div>
+  </div>
+  <div class="card green">
+    <div class="num">11</div>
+    <div class="label">Covered</div>
+  </div>
+  <div class="card red">
+    <div class="num">1</div>
+    <div class="label">Uncovered</div>
+  </div>
+  <div class="card green">
+    <div class="num">9</div>
+    <div class="label">All Tests Pass</div>
+  </div>
+  
+  <div class="card red">
+    <div class="num">1</div>
+    <div class="label">Has Failures</div>
+  </div>
+  
+  
+</div>
+
+<!-- coverage bar -->
+<div class="bar-wrap">
+  <div class="bar-label">Traceability Coverage — 91.7%</div>
+  <div class="bar"><div class="bar-fill" style="width:91.7%"></div></div>
+</div>
+
+
+
+<!-- main matrix table -->
+<table>
+  <thead>
+    <tr>
+      <th>Req ID</th>
+      <th>Type</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Source</th>
+      <th>Parent</th>
+      <th>Test Cases</th>
+      <th>Risk Controls</th>
+      <th>Coverage</th>
+    </tr>
+  </thead>
+  <tbody>
+  
+    <tr>
+      <td class="req-id">SRS-001</td>
+      <td><span class="req-type functional">functional</span></td>
+      <td><strong>Needle Tip Localization Accuracy</strong>
+        <br><span style="color:#888;font-size:11px">Primary accuracy requirement per predicate comparison</span>
+      </td>
+      <td>The system shall localize the needle tip position to within 2 mm RMS error under clinical imaging conditions.</td>
+      <td style="white-space:nowrap">User Need UN-001</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Bench Accuracy — Phantom Study · TP-001 §4.2">TC-001: pass</span>
+        
+          <span class="badge tc-pass" title="Accuracy Under Imaging Artifacts · TP-001 §4.5">TC-002: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+          <span class="badge rc-badge" title="Inaccurate needle tip localization leading to unintended tissue injury">RC-001</span>
+        
+        
+        
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-002</td>
+      <td><span class="req-type functional">functional</span></td>
+      <td><strong>Real-Time Guidance Overlay</strong>
+        
+      </td>
+      <td>The system shall display a real-time guidance overlay on the imaging feed with latency ≤ 200 ms.</td>
+      <td style="white-space:nowrap">User Need UN-002</td>
+      <td style="white-space:nowrap">SRS-001</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Overlay Latency Measurement · TP-002 §3.1">TC-003: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-003</td>
+      <td><span class="req-type performance">performance</span></td>
+      <td><strong>System Initialization Time</strong>
+        
+      </td>
+      <td>The system shall complete initialization and be ready for use within 60 seconds of power-on.</td>
+      <td style="white-space:nowrap">User Need UN-003</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="System Initialization Timing · TP-003 §2.1">TC-004: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-004</td>
+      <td><span class="req-type safety">safety</span></td>
+      <td><strong>Electrical Safety — Leakage Current</strong>
+        <br><span style="color:#888;font-size:11px">Class IIb safety requirement</span>
+      </td>
+      <td>Applied parts in contact with the patient shall not exceed 10 µA leakage current under normal and single-fault conditions per IEC 60601-1 §8.7.3.</td>
+      <td style="white-space:nowrap">IEC 60601-1 §8.7.3</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Electrical Safety — Leakage Current · TP-004 §5.2">TC-005: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+          <span class="badge rc-badge" title="Patient electrical burn from leakage current through applied part">RC-002</span>
+        
+        
+        
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-005</td>
+      <td><span class="req-type usability">usability</span></td>
+      <td><strong>Alert Visibility Under OR Lighting</strong>
+        <br><span style="color:#888;font-size:11px">Identified as critical task in formative study FS-02</span>
+      </td>
+      <td>Critical alerts shall be perceptible by the clinician in ambient OR lighting conditions (≥500 lux) without auditory confirmation.</td>
+      <td style="white-space:nowrap">IEC 62366-1 §5.4 / User Need UN-007</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Alert Visibility — Ambient Lighting · TP-005 §3.3">TC-006: pass</span>
+        
+          <span class="badge tc-fail" title="Alert Visibility — High Ambient Lighting · TP-005 §3.4">TC-007: fail</span>
+        
+        
+        
+      </td>
+      <td>
+        
+          <span class="badge rc-badge" title="Clinician misses critical alert due to poor display visibility">RC-003</span>
+        
+        
+        
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-006</td>
+      <td><span class="req-type regulatory">regulatory</span></td>
+      <td><strong>FDA 510(k) Substantial Equivalence — Accuracy</strong>
+        <br><span style="color:#888;font-size:11px">Predicate: CompanyX NeedleNav 3.0</span>
+      </td>
+      <td>Device accuracy shall meet or exceed the predicate device accuracy specification of 2.5 mm RMS.</td>
+      <td style="white-space:nowrap">510(k) K213456 predicate comparison</td>
+      <td style="white-space:nowrap">SRS-001</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Bench Accuracy — Phantom Study · TP-001 §4.2">TC-001: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-007</td>
+      <td><span class="req-type interface">interface</span></td>
+      <td><strong>DICOM Compatibility</strong>
+        
+      </td>
+      <td>The system shall accept DICOM 3.0 image input from standard clinical imaging modalities (CT, fluoroscopy, ultrasound).</td>
+      <td style="white-space:nowrap">User Need UN-004</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="DICOM Import — CT Modality · TP-006 §2.1">TC-008: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-008</td>
+      <td><span class="req-type safety">safety</span></td>
+      <td><strong>Needle Withdrawal Interlock</strong>
+        <br><span style="color:#888;font-size:11px">Safety-critical interlock — maps to uFMEA hazard H-003</span>
+      </td>
+      <td>The system shall prevent automated needle advancement if tracking signal is lost for &gt;500 ms.</td>
+      <td style="white-space:nowrap">Risk Control per uFMEA H-003</td>
+      <td style="white-space:nowrap">SRS-001</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Tracking Loss Interlock — Signal Dropout · TP-007 §4.1">TC-009: pass</span>
+        
+          <span class="badge tc-pass" title="Tracking Loss Interlock — False Positive Rate · TP-007 §4.3">TC-010: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+          <span class="badge rc-badge" title="Uncontrolled needle advancement during tracking signal loss">RC-004</span>
+        
+        
+        
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-009</td>
+      <td><span class="req-type performance">performance</span></td>
+      <td><strong>Battery Backup Duration</strong>
+        
+      </td>
+      <td>The system shall maintain full operational capability for ≥ 4 hours on battery power following AC loss.</td>
+      <td style="white-space:nowrap">User Need UN-005</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-not_run" title="Battery Duration Test · TP-008 §3.1">TC-011: not_run</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-010</td>
+      <td><span class="req-type usability">usability</span></td>
+      <td><strong>Touchscreen Target Size</strong>
+        
+      </td>
+      <td>All interactive UI controls shall have a minimum touch target size of 9 mm × 9 mm per IEC 62366-1 Annex C guidance.</td>
+      <td style="white-space:nowrap">IEC 62366-1 Annex C</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Touchscreen Target Size Audit · TP-009 §2.1">TC-012: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-011</td>
+      <td><span class="req-type functional">functional</span></td>
+      <td><strong>Audit Log</strong>
+        <br><span style="color:#888;font-size:11px">Required for DHF and EU MDR technical file</span>
+      </td>
+      <td>The system shall maintain a tamper-evident audit log of all guidance sessions including timestamps, user IDs, and alarm events.</td>
+      <td style="white-space:nowrap">21 CFR 820.180 / MDR Annex II §4</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+          <span class="badge tc-pass" title="Audit Log Integrity · TP-010 §3.2">TC-013: pass</span>
+        
+        
+        
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-covered">covered</td>
+    </tr>
+  
+    <tr>
+      <td class="req-id">SRS-012</td>
+      <td><span class="req-type safety">safety</span></td>
+      <td><strong>Electromagnetic Compatibility</strong>
+        <br><span style="color:#888;font-size:11px">No test case assigned — pending EMC lab scheduling</span>
+      </td>
+      <td>The system shall comply with IEC 60601-1-2 (4th edition) EMC requirements for the intended OR environment.</td>
+      <td style="white-space:nowrap">IEC 60601-1-2:2014 Amd1:2020</td>
+      <td style="white-space:nowrap">—</td>
+      <td>
+        
+        
+        —
+      </td>
+      <td>
+        
+        
+        —
+      </td>
+      <td class="status-uncovered">uncovered</td>
+    </tr>
+  
+  </tbody>
+</table>
+
+<!-- unlinked test cases -->
+
+<div class="section-title">⚠ Unlinked Test Cases</div>
+<p style="font-size:12px;margin-bottom:8px;color:#566573">
+  The following test cases are not referenced by any requirement. They may be orphaned, or
+  the corresponding requirement links may be missing.
+</p>
+<table>
+  <thead><tr><th>TC ID</th><th>Title</th><th>Result</th><th>Protocol Ref</th><th>Notes</th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <td class="req-id">TC-014</td>
+      <td>Wireless Coexistence Screening</td>
+      <td><span class="badge tc-not_run">not_run</span></td>
+      <td>TP-011 §2.0</td>
+      <td>Orphaned — pending assignment to requirement once SRS-012 test case is defined.</td>
+    </tr>
+  
+  </tbody>
+</table>
+
+
+<!-- unlinked risk controls -->
+
+<div class="section-title">⚠ Unlinked Risk Controls</div>
+<p style="font-size:12px;margin-bottom:8px;color:#566573">
+  The following risk controls (ISO 14971) are not referenced by any requirement.
+</p>
+<table>
+  <thead><tr><th>RC ID</th><th>Hazard</th><th>Control Measure</th><th>Type</th><th>Residual Risk</th></tr></thead>
+  <tbody>
+  
+    <tr>
+      <td class="req-id">RC-005</td>
+      <td>Data integrity loss — guidance session records unavailable for post-market surveillance</td>
+      <td>Audit log stored in redundant on-device flash with SHA-256 integrity chain; session records exported to hospital EMR on session close.</td>
+      <td>protective_measure</td>
+      <td>Residual probability: improbable. Risk acceptable.</td>
+    </tr>
+  
+  </tbody>
+</table>
+
+
+<footer>
+  medtrace · open-source requirements traceability tool ·
+  Regulatory basis: 21 CFR 820.30 (Design Controls) · ISO 13485:2016 §7.3 · ISO 14971:2019 (Risk Management) ·
+  IEC 62366-1:2015 §5.9 (Usability Engineering)
+</footer>
+</body>
+</html>
